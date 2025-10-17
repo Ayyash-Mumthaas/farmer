@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import ReviewCard from '../components/ReviewCard.jsx';
 
 export default function Reviews() {
-    const [reviews, setReviews] = useState([
+    const [reviews] = useState([
         { id: 'r1', author: 'Buyer A', rating: 4, comment: 'Quality produce!', date: Date.now() - 86400000 },
         { id: 'r2', author: 'Buyer B', rating: 5, comment: 'Great price and delivery', date: Date.now() },
     ]);

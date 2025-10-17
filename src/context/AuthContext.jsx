@@ -1,18 +1,9 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updateProfile } from 'firebase/auth';
 import { getFirestore, doc, setDoc } from 'firebase/firestore';
 import { auth } from '../firebase/config.js';
-import { useNavigate } from 'react-router-dom';
-
-const AuthContext = createContext(null);
-
-
-const defaultDictionary = {
-    en: { home: 'Home', dashboard: 'Dashboard', orders: 'Orders', login: 'Login', logout: 'Logout', register: 'Register' },
-    ta: { home: 'முகப்பு', dashboard: 'டாஷ்போர்டு', orders: 'ஆர்டர்கள்', login: 'உள் நுழை', logout: 'வெளியேறு', register: 'பதிவு' },
-    si: { home: 'මුල්', dashboard: 'පුවරුව', orders: 'ඇණවුම්', login: 'ප්‍රවිෂ්ට වන්න', logout: 'පිටවන්න', register: 'ලියාපදිංචි' },
-};
-
+import { defaultDictionary } from '../constants/dictionary.js';
+import { AuthContext } from './AuthContext.js';
 
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
@@ -20,8 +11,8 @@ export function AuthProvider({ children }) {
     const [loading, setLoading] = useState(true);
     const [language, setLanguage] = useState('en');
     const [dictionary] = useState(defaultDictionary);
-    
-    
+
+
 
     useEffect(() => {
         const unsub = onAuthStateChanged(auth, (u) => {
@@ -66,10 +57,5 @@ export function AuthProvider({ children }) {
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-export function useAuth() {
-    const ctx = useContext(AuthContext);
-    if (!ctx) throw new Error('useAuth must be used within AuthProvider');
-    return ctx;
-}
 
 

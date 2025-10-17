@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getProduct, listReviews, addReview } from '../utils/db.js';
 import { getFirestore, collection, getDocs, query, where } from 'firebase/firestore';

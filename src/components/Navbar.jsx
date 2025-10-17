@@ -1,6 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import { getFirestore, collection, onSnapshot, query, where } from 'firebase/firestore';
 

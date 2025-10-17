@@ -1,5 +1,5 @@
 import { Link, Navigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import { useEffect, useMemo, useState } from 'react';
 import { listProducts, placeOrder } from '../utils/db.js';
 import ProductCard from '../components/ProductCard.jsx';
@@ -9,8 +9,6 @@ export default function Home() {
     const [query, setQuery] = useState('');
     const [filters, setFilters] = useState({ category: '', location: '', sort: 'latest' });
     const [products, setProducts] = useState([]);
-
-    if (loading) return null;
 
     useEffect(() => {
         if (role === 'buyer') {
@@ -32,6 +30,8 @@ export default function Home() {
         return list;
     }, [products, query, filters]);
 
+    if (loading) return null;
+
     if (!user) {
         return (
             <div className="max-w-5xl mx-auto">
@@ -48,11 +48,16 @@ export default function Home() {
 
     if (role === 'buyer') {
         const onOrder = async (product) => {
-            const qtyStr = globalThis?.prompt?.('Enter quantity to order:', '1');
+            const qtyStr = globalThis?.prompt?.(`Enter quantity to order (Available: ${product.quantity}):`, '1');
             const qty = Number(qtyStr || '0');
             if (Number.isNaN(qty) || qty <= 0) return;
-            await placeOrder({ product, qty });
-            alert('Order placed');
+
+            try {
+                await placeOrder({ product, qty });
+                alert('Order placed successfully!');
+            } catch (error) {
+                alert(`Failed to place order: ${error.message}`);
+            }
         };
         return (
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6">

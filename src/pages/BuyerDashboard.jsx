@@ -13,11 +13,16 @@ export default function BuyerDashboard() {
     }, [query, products]);
 
     const onOrder = async (product) => {
-        const qtyStr = globalThis?.prompt?.('Enter quantity to order:', '1');
+        const qtyStr = globalThis?.prompt?.(`Enter quantity to order (Available: ${product.quantity}):`, '1');
         const qty = Number(qtyStr || '0');
         if (Number.isNaN(qty) || qty <= 0) return;
-        await placeOrder({ product, qty });
-        alert(`Order placed for ${product.name}`);
+
+        try {
+            await placeOrder({ product, qty });
+            alert(`Order placed successfully for ${product.name}!`);
+        } catch (error) {
+            alert(`Failed to place order: ${error.message}`);
+        }
     };
 
     return (
