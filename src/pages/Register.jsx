@@ -19,7 +19,9 @@ export default function Register() {
         setError('');
         try {
             await register(email, password, role, { name, phone, nic, location });
-            navigate(role === 'farmer' ? '/home/farmer' : '/home/buyer');
+            //navigate(role === 'farmer' ? '/home/farmer' : '/home/buyer');
+            if (role === 'farmer') navigate('/home/farmer');
+            else if (role === 'buyer') navigate('/home/buyer');
         } catch (e) {
             setError(e.message || 'Registration failed');
         }

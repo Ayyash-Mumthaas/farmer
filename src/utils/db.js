@@ -41,6 +41,17 @@ export async function listOrdersForUser(uid) {
 
 export async function placeOrder({ product, qty }) {
     const user = auth.currentUser;
+    // Try to resolve farmer's display name at order time to avoid later cross-user reads
+    let farmerName = null;
+    try {
+        if (product?.ownerUid) {
+            const farmerSnap = await getDoc(doc(db, 'users', product.ownerUid));
+            if (farmerSnap.exists()) {
+                const data = farmerSnap.data();
+                farmerName = data?.name || data?.displayName || null;
+            }
+        }
+    } catch {}
     return await addDoc(collection(db, 'orders'), {
         productId: product.id,
         productName: product.name,
@@ -51,6 +62,7 @@ export async function placeOrder({ product, qty }) {
         totalPrice: typeof product.price === 'number' ? product.price * qty : null,
         userUid: user?.uid || null,
         farmerUid: product.ownerUid || null,
+        farmerName: farmerName,
         status: 'Pending',
         createdAt: Date.now(),
     });

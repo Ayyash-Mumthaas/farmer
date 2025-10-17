@@ -27,6 +27,8 @@ export default function Profile() {
         })();
     }, [user]);
 
+    
+
     const onSave = async (e) => {
         e.preventDefault();
         if (!user) return;

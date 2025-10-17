@@ -1,14 +1,16 @@
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { listProducts, placeOrder } from '../utils/db.js';
 import ProductCard from '../components/ProductCard.jsx';
 
 export default function Home() {
-    const { user, role } = useAuth();
+    const { user, role, loading } = useAuth();
     const [query, setQuery] = useState('');
     const [filters, setFilters] = useState({ category: '', location: '', sort: 'latest' });
     const [products, setProducts] = useState([]);
+
+    if (loading) return null;
 
     useEffect(() => {
         if (role === 'buyer') {
@@ -83,11 +85,11 @@ export default function Home() {
     }
 
     // Farmers should not see Home content; redirect to dashboard
-    return (
-        <div className="max-w-5xl mx-auto py-8">
-            <Link to="/dashboard/farmer" className="px-4 py-2 rounded bg-green-600 text-white hover:bg-green-700">Go to Dashboard</Link>
-        </div>
-    );
+    if (role === 'farmer') {
+        return <Navigate to="/home/farmer" replace />;
+    }
+
+    return null;
 }
 
 
